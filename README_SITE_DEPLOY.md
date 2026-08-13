@@ -1,5 +1,28 @@
 # 网站上线
 
+## Hugging Face Spaces
+
+本仓库已经包含 Spaces 所需的 Docker 配置和根目录 `README.md` 元数据。
+
+1. 打开 [Hugging Face Spaces](https://huggingface.co/spaces)。
+2. 点击 **Create new Space**。
+3. 填写 Space 名称，Visibility 选择 `Private` 或 `Public`。
+4. SDK 选择 `Docker`，Hardware 选择免费的 `CPU Basic`。
+5. 创建后进入 **Files**，上传仓库中的 `Dockerfile`、`site_app.py` 和根目录 `README.md`。
+6. 进入 **Settings -> Variables and secrets**，添加：
+
+```text
+AUTH_USER=admin
+AUTH_PASSWORD=换成强密码
+PHONE_ALLOWLIST=只填经过同意的测试号码
+LAUNCH_ENABLED=0
+RATE_LIMIT_SECONDS=60
+```
+
+7. 等待 Space 构建完成，点击 **App** 打开网站。
+
+Hugging Face Spaces 的 Docker 应用使用 `7860` 端口，仓库里的 Dockerfile 已经配置好。
+
 ## 本地预览
 
 在项目目录执行：
