@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: sms-notify-site
+    runtime: docker
+    healthCheckPath: /healthz
+    envVars:
+      - key: AUTH_USER
+        sync: false
+      - key: AUTH_PASSWORD
+        sync: false
+      - key: PHONE_ALLOWLIST
+        sync: false
+      - key: LAUNCH_ENABLED
+        value: "0"
