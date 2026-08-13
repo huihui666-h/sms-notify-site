@@ -2,13 +2,13 @@
 
 ## Hugging Face Spaces
 
-本仓库已经包含 Spaces 所需的 Docker 配置和根目录 `README.md` 元数据。
+免费优先建议用 Hugging Face Spaces 的 Gradio SDK。仓库已经包含 `app.py`、`requirements.txt` 和根目录 `README.md` 元数据。
 
 1. 打开 [Hugging Face Spaces](https://huggingface.co/spaces)。
 2. 点击 **Create new Space**。
 3. 填写 Space 名称，Visibility 选择 `Private` 或 `Public`。
-4. SDK 选择 `Docker`，Hardware 选择免费的 `CPU Basic`。
-5. 创建后进入 **Files**，上传仓库中的 `Dockerfile`、`site_app.py` 和根目录 `README.md`。
+4. SDK 选择 `Gradio`，Hardware 选择免费的 `CPU Basic`。如果要求付款，把 Visibility 改成 `Public`。
+5. 创建后进入 **Files**，上传仓库中的 `README.md`、`app.py` 和 `requirements.txt`。
 6. 进入 **Settings -> Variables and secrets**，添加：
 
 ```text
@@ -21,7 +21,7 @@ RATE_LIMIT_SECONDS=60
 
 7. 等待 Space 构建完成，点击 **App** 打开网站。
 
-Hugging Face Spaces 的 Docker 应用使用 `7860` 端口，仓库里的 Dockerfile 已经配置好。
+仓库仍保留 Dockerfile，后续需要 Docker 部署时可以继续使用。
 
 ## 本地预览
 
