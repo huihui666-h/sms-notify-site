@@ -63,6 +63,8 @@ def start(phone: str) -> tuple[str, str]:
     phone = valid_phone(phone)
     if not phone:
         return "STANDBY", "手机号格式不正确，请输入 7-15 位数字。\n" + STATE["log"]
+    if not PHONE_ALLOWLIST:
+        return "STANDBY", "请先配置 PHONE_ALLOWLIST，再进行测试。\n" + STATE["log"]
     if PHONE_ALLOWLIST and phone not in PHONE_ALLOWLIST:
         return "STANDBY", "该手机号不在 PHONE_ALLOWLIST 白名单内。\n" + STATE["log"]
 
@@ -110,4 +112,4 @@ with gr.Blocks(title="SMS Notify Site") as demo:
 
 if __name__ == "__main__":
     auth = (AUTH_USER, AUTH_PASSWORD) if AUTH_PASSWORD else None
-    demo.launch(server_name="0.0.0.0", server_port=7860, auth=auth)
+    demo.launch(server_name="0.0.0.0", server_port=7860, auth=auth, inbrowser=False)
